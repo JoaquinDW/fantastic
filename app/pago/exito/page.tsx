@@ -120,11 +120,11 @@ function PagoExitoContent() {
         <Card className="w-full max-w-md mx-4">
           <CardContent className="pt-6">
             <div className="text-center">
-              <div className="w-12 h-12 border-4 border-red-700 border-t-transparent rounded-full animate-spin mx-auto mb-4"></div>
+              <div className="w-12 h-12 border-4 border-primary/50 border-t-transparent rounded-full animate-spin mx-auto mb-4"></div>
               <h2 className="text-xl font-semibold mb-2">
                 Confirmando pago...
               </h2>
-              <p className="text-gray-600">
+              <p className="text-muted-foreground">
                 Estamos verificando tu pago con MercadoPago
               </p>
             </div>
@@ -143,10 +143,10 @@ function PagoExitoContent() {
             <CardTitle className="text-red-600">Error en el pago</CardTitle>
           </CardHeader>
           <CardContent className="text-center space-y-4">
-            <p className="text-gray-600">
+            <p className="text-muted-foreground">
               Hubo un problema procesando tu pago. Puede ser que:
             </p>
-            <ul className="text-sm text-gray-500 text-left space-y-1">
+            <ul className="text-sm text-muted-foreground text-left space-y-1">
               <li>• El pago fue rechazado</li>
               <li>• La sesión expiró</li>
               <li>• Hubo un error técnico</li>
@@ -180,14 +180,11 @@ function PagoExitoContent() {
             </div>
 
             <div className="text-center space-y-3">
-              <h2 className="text-xl font-bold neon-text animate-neon-pulse">
-                COMPRANDO MI REMERA DIGITAL
+              <h2 className="text-2xl font-display italic font-semibold neon-text">
+                ¡Ya estás participando!
               </h2>
-              <h3 className="text-lg font-bold text-red-500 glow-red">
-                PARTICIPAS GRATIS DEL IPHONE 14 pro Max NUEVO EN CAJA
-              </h3>
-              <p className="text-base font-semibold text-yellow-400 animate-pulse">
-                compra que se van volando👍🏻
+              <p className="text-base font-semibold text-foreground">
+                Sorteá tu evento soñado en Fantastic Tulum ✨
               </p>
             </div>
           </div>
@@ -195,30 +192,30 @@ function PagoExitoContent() {
             <p className="text-lg font-semibold mb-2">
               ¡Gracias por tu compra, {datosCompra?.nombre}!
             </p>
-            <p className="text-gray-600">
+            <p className="text-muted-foreground">
               Tu pago se procesó correctamente y ya tienes tus números
               asignados.
             </p>
           </div>
 
-          <div className="bg-gray-50 rounded-lg p-4 space-y-3">
+          <div className="bg-white/5 border border-white/10 rounded-xl p-4 space-y-3">
             <div className="flex justify-between">
-              <span className="text-gray-600">Chances compradas:</span>
-              <span className="font-semibold">{datosCompra?.chances}</span>
+              <span className="text-muted-foreground">Chances compradas:</span>
+              <span className="font-semibold text-foreground">{datosCompra?.chances}</span>
             </div>
             <div className="flex justify-between">
-              <span className="text-gray-600">Precio pagado:</span>
-              <span className="font-semibold text-green-600">
+              <span className="text-muted-foreground">Precio pagado:</span>
+              <span className="font-semibold text-primary">
                 ${datosCompra?.precio?.toLocaleString()}
               </span>
             </div>
-            <div className="border-t pt-3">
-              <span className="text-gray-600 block mb-2">Tus números:</span>
+            <div className="border-t border-white/10 pt-3">
+              <span className="text-muted-foreground block mb-2">Tus números:</span>
               <div className="flex flex-wrap gap-2">
                 {numerosAsignados.map((numero) => (
                   <span
                     key={numero}
-                    className="bg-red-100 text-red-800 px-3 py-1 rounded-full font-mono font-semibold"
+                    className="bg-neon-gradient text-white px-3 py-1 rounded-full font-mono font-semibold"
                   >
                     #{numero}
                   </span>
@@ -227,8 +224,8 @@ function PagoExitoContent() {
             </div>
           </div>
 
-          <div className="bg-blue-50 border border-blue-200 rounded-lg p-4 ">
-            <p className="text-blue-800 text-sm">
+          <div className="bg-accent/10 border border-accent/30 rounded-xl p-4 ">
+            <p className="text-foreground text-sm">
               <strong>Importante:</strong> Recibirás un email de confirmación
               con todos los detalles de tu compra.
             </p>
@@ -243,39 +240,12 @@ function PagoExitoContent() {
             </Link>
           </div>
 
-          {/* Texto aclaratorio del sorteo y mini-remera */}
+          {/* Texto aclaratorio del sorteo */}
           <div className="mt-6 space-y-4 text-center">
-            {/* Aviso del ganador con mejor estilo */}
-            <div className="bg-gradient-to-r from-red-500/10 to-orange-500/10 rounded-lg p-4 border border-red-500/20">
-              <p className="text-red-400 text-sm font-bold glow-red">
+            <div className="rounded-xl p-4 border border-primary/25 bg-primary/10">
+              <p className="text-foreground text-sm font-semibold">
                 🏆 El ganador se anunciará al vender el 100% de los números
               </p>
-              {/* <p className="text-yellow-400 text-xs font-semibold mt-1">
-                Una vez vendido el 100% de los números.
-              </p>
-              <p className="text-gray-300 text-xs mt-1">
-                Si no llegamos, se anunciará nueva fecha 🙌🏻✅
-              </p> */}
-            </div>
-
-            {/* Mini remera con mejor estilo */}
-            <div className="flex items-center justify-center gap-3 pt-2">
-              <div className="w-14 h-14 relative animate-float">
-                <div className="absolute -inset-1 bg-gradient-to-r from-red-400/20 to-orange-400/20 rounded-full blur-sm"></div>
-                <img
-                  src="/white-t-shirt-mockup-t-shirt-with-short-sleeves-ai-generative-free-png.webp"
-                  alt="remera digital"
-                  className="w-full h-full object-cover rounded relative z-10"
-                />
-              </div>
-              <div className="text-left">
-                <p className="text-sm text-red-400 font-bold glow-red">
-                  remera digital
-                </p>
-                <p className="text-xs text-gray-400">
-                  incluida con tu participación
-                </p>
-              </div>
             </div>
           </div>
         </CardContent>
@@ -290,9 +260,9 @@ function LoadingFallback() {
       <Card className="w-full max-w-md mx-4">
         <CardContent className="pt-6">
           <div className="text-center">
-            <div className="w-12 h-12 border-4 border-red-700 border-t-transparent rounded-full animate-spin mx-auto mb-4"></div>
+            <div className="w-12 h-12 border-4 border-primary/50 border-t-transparent rounded-full animate-spin mx-auto mb-4"></div>
             <h2 className="text-xl font-semibold mb-2">Cargando...</h2>
-            <p className="text-gray-600">
+            <p className="text-muted-foreground">
               Preparando la confirmación de tu pago
             </p>
           </div>

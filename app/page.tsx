@@ -10,6 +10,7 @@ import { Header } from "@/components/header"
 import { GanadoresPasados } from "@/components/ganadores-pasados"
 import { GanadoresExpress } from "@/components/ganadores-express"
 import { RedesSociales } from "@/components/redes-sociales"
+import { SalonIncluye } from "@/components/salon-incluye"
 import dynamic from "next/dynamic"
 
 const IphoneCarousel = dynamic(() => import("@/components/iphone-carousel"), {
@@ -69,40 +70,38 @@ export default function LandingPage() {
       {
         chances: sorteo.cantidad_pack_1 || 10,
         precio: sorteo.precio_6_chances || 21000,
-        color: "from-green-400 to-green-600",
-        descripcion: sorteo.descripcion_pack_1 || "Honda Wave 2025",
+        color: "from-violet-400 to-violet-600",
+        descripcion: sorteo.descripcion_pack_1 || "Acceso al sorteo del salón",
         visible: sorteo.pack_1_visible ?? true,
       },
       {
         chances: sorteo.cantidad_pack_2 || 25,
         precio: sorteo.precio_12_chances || 42000,
-        color: "from-lime-400 to-green-500",
+        color: "from-indigo-400 to-violet-500",
         popular: true,
         descripcion:
-          sorteo.descripcion_pack_2 ||
-          "Honda Wave 2025 + 5 chances en pre-venta New Titan 2018",
+          sorteo.descripcion_pack_2 || "La mejor relación chances / precio",
         visible: sorteo.pack_2_visible ?? true,
       },
       {
         chances: sorteo.cantidad_pack_3 || 50,
         precio: sorteo.precio_24_chances || 84000,
-        color: "from-emerald-400 to-lime-500",
+        color: "from-cyan-400 to-indigo-500",
         descripcion:
-          sorteo.descripcion_pack_3 ||
-          "Honda Wave 2025 + 5 chances pre-venta New Titan 2018",
+          sorteo.descripcion_pack_3 || "Máximas posibilidades de ganar",
         visible: sorteo.pack_3_visible ?? true,
       },
       {
         chances: sorteo.cantidad_pack_4 || 0,
         precio: sorteo.precio_pack_4 || 0,
-        color: "from-teal-400 to-emerald-600",
+        color: "from-cyan-400 to-teal-600",
         descripcion: sorteo.descripcion_pack_4 || "",
         visible: sorteo.pack_4_visible ?? false,
       },
       {
         chances: sorteo.cantidad_pack_5 || 0,
         precio: sorteo.precio_pack_5 || 0,
-        color: "from-cyan-400 to-teal-600",
+        color: "from-fuchsia-400 to-pink-600",
         descripcion: sorteo.descripcion_pack_5 || "",
         visible: sorteo.pack_5_visible ?? false,
       },
@@ -316,8 +315,8 @@ export default function LandingPage() {
     return (
       <div className="min-h-screen bg-dark-gradient flex items-center justify-center">
         <div className="text-center space-y-5">
-          <div className="w-12 h-12 border-[3px] border-[#171717] border-t-[#72BF44] animate-spin mx-auto"></div>
-          <p className="text-neutral-500 text-xs font-display font-semibold tracking-[0.3em] uppercase">
+          <div className="w-12 h-12 rounded-full border-[3px] border-white/10 border-t-primary animate-spin mx-auto"></div>
+          <p className="text-muted-foreground text-xs font-semibold tracking-[0.3em] uppercase">
             Cargando
           </p>
         </div>
@@ -331,19 +330,19 @@ export default function LandingPage() {
         <Header marca={contenido.marca} />
         <div className="flex-1 flex items-center justify-center px-4">
           <div className="text-center space-y-7 max-w-md">
-            <div className="w-24 h-24 bg-white border-2 border-[#171717] hard-shadow overflow-hidden mx-auto p-2">
+            <div className="w-24 h-24 rounded-2xl bg-white/5 border border-white/10 hard-shadow overflow-hidden mx-auto p-2">
               <img
-                src="/delfos-logo.png"
+                src="/fantastic-logo.jpg"
                 alt={contenido.marca}
                 className="w-full h-full object-contain"
               />
             </div>
             <div className="space-y-3">
-              <span className="kicker mx-auto">En obra</span>
-              <h2 className="text-4xl font-display font-bold tracking-tight text-[#171717] uppercase">
+              <span className="kicker mx-auto">Próximamente</span>
+              <h2 className="text-4xl font-display italic font-semibold tracking-tight text-foreground">
                 {contenido.proximamente_titulo}
               </h2>
-              <p className="text-neutral-600 text-sm max-w-xs mx-auto">
+              <p className="text-muted-foreground text-sm max-w-xs mx-auto">
                 {contenido.proximamente_descripcion}
               </p>
             </div>
@@ -358,8 +357,8 @@ export default function LandingPage() {
           </div>
         </div>
         <RedesSociales contenido={contenido} />
-        <footer className="bg-graphite border-t-2 border-[#72BF44] py-6">
-          <div className="container mx-auto px-4 text-center text-neutral-400 text-xs tracking-wide">
+        <footer className="bg-graphite border-t border-white/10 py-6">
+          <div className="container mx-auto px-4 text-center text-muted-foreground text-xs tracking-wide">
             <p>{contenido.footer_copyright}</p>
           </div>
         </footer>
@@ -373,11 +372,11 @@ export default function LandingPage() {
 
       {/* Hero Section */}
       <section className="relative overflow-hidden min-h-screen flex items-center">
-        {/* Elementos geométricos de fondo */}
+        {/* Elementos iridiscentes de fondo */}
         <div className="absolute inset-0 pointer-events-none">
-          <div className="absolute -top-10 -right-10 w-72 h-72 border-2 border-[#171717]/10 rotate-12"></div>
-          <div className="absolute top-32 right-24 w-40 h-40 bg-[#72BF44]/10 rotate-45"></div>
-          <div className="absolute bottom-16 left-8 w-24 h-24 border-2 border-[#72BF44]/30"></div>
+          <div className="absolute -top-16 -right-16 w-80 h-80 rounded-full bg-primary/20 blur-3xl"></div>
+          <div className="absolute top-40 right-24 w-52 h-52 rounded-full bg-accent/15 blur-3xl"></div>
+          <div className="absolute bottom-10 left-0 w-64 h-64 rounded-full bg-[#f472b6]/15 blur-3xl"></div>
         </div>
 
         <div className="relative container mx-auto px-4 py-10 lg:py-20">
@@ -394,7 +393,7 @@ export default function LandingPage() {
                 <IphoneCarousel />
 
                 {/* Floating badge */}
-                <div className="absolute -top-4 inset-x-0 mx-auto w-fit lg:inset-x-auto lg:right-16 lg:mx-0 xl:-right-2 bg-[#72BF44] text-[#171717] border-2 border-[#171717] hard-shadow-sm px-4 py-1.5 font-display font-bold text-xs tracking-widest uppercase z-30 flex items-center gap-1.5">
+                <div className="absolute -top-4 inset-x-0 mx-auto w-fit lg:inset-x-auto lg:right-16 lg:mx-0 xl:-right-2 bg-neon-gradient text-white rounded-full hard-shadow-green px-4 py-1.5 font-semibold text-xs tracking-widest uppercase z-30 flex items-center gap-1.5">
                   <Trophy className="w-3 h-3" />
                   {contenido.hero_badge}
                 </div>
@@ -402,9 +401,9 @@ export default function LandingPage() {
 
               {/* Título bajo el carousel */}
               <div className="text-center mt-10">
-                <h2 className="text-3xl sm:text-4xl lg:text-5xl font-display font-bold tracking-tight text-[#171717] uppercase leading-[0.95]">
+                <h2 className="text-3xl sm:text-4xl lg:text-5xl font-display italic font-semibold tracking-tight text-foreground leading-[1.05]">
                   {conPlaceholders(contenido.hero_titulo, {
-                    premio: sorteo.titulo_remera || "Remera Exclusiva",
+                    premio: sorteo.titulo_remera || "tu evento soñado",
                   })}
                 </h2>
               </div>
@@ -419,31 +418,31 @@ export default function LandingPage() {
               }`}
             >
               {sorteo?.estado !== "sorteado" && (
-                <p className="order-1 lg:order-1 text-2xl lg:text-3xl text-neutral-700 font-light leading-snug">
+                <p className="order-1 lg:order-1 text-2xl lg:text-3xl text-muted-foreground font-light leading-snug">
                   {contenido.hero_subtitulo}
                 </p>
               )}
 
               {/* Progress Bar / Evento finalizado */}
               {sorteo?.estado === "sorteado" ? (
-                <div className="order-3 lg:order-2 bg-white border-2 border-[#171717] hard-shadow p-6 text-center">
-                  <p className="text-lg font-display font-bold uppercase tracking-tight text-[#171717]">
+                <div className="order-3 lg:order-2 card-clean hard-shadow p-6 text-center">
+                  <p className="text-lg font-display italic font-semibold tracking-tight text-foreground">
                     Evento finalizado
                   </p>
                 </div>
               ) : (
-                <div className="order-3 lg:order-2 space-y-4 bg-white border-2 border-[#171717] hard-shadow p-5 sm:p-6">
+                <div className="order-3 lg:order-2 space-y-4 card-clean hard-shadow p-5 sm:p-6">
                   <div className="flex justify-between items-center">
-                    <span className="text-xs font-display font-semibold text-neutral-500 uppercase tracking-[0.18em]">
+                    <span className="text-xs font-semibold text-muted-foreground uppercase tracking-[0.18em]">
                       {contenido.hero_chances_label}
                     </span>
                   </div>
                   <AnimatedProgress value={porcentajeVendido} className="h-4" />
                   <div className="flex items-baseline gap-2">
-                    <span className="text-4xl font-display font-bold tracking-tight text-[#171717] tabular-nums">
+                    <span className="text-4xl font-display font-semibold tracking-tight text-foreground tabular-nums">
                       {porcentajeVendido.toFixed(1)}%
                     </span>
-                    <span className="text-sm text-neutral-500">
+                    <span className="text-sm text-muted-foreground">
                       {contenido.hero_completado_label}
                     </span>
                   </div>
@@ -454,17 +453,17 @@ export default function LandingPage() {
               {sorteoCompleto && (
                 <div className="order-4 lg:order-3 space-y-4">
                   {sorteo?.estado === "completo" && (
-                    <div className="bg-white border-2 border-[#171717] border-l-[6px] border-l-amber-500 hard-shadow-sm text-[#171717] px-5 py-4">
-                      <h3 className="text-base font-display font-bold uppercase tracking-tight mb-1 flex items-center gap-2">
-                        <Clock className="w-4 h-4 text-amber-600" />
+                    <div className="card-clean border-l-[3px] border-l-amber-400 hard-shadow-sm text-foreground px-5 py-4">
+                      <h3 className="text-base font-display italic font-semibold tracking-tight mb-1 flex items-center gap-2">
+                        <Clock className="w-4 h-4 text-amber-400" />
                         {contenido.hero_completo_titulo}
                       </h3>
-                      <p className="text-sm text-neutral-600">
+                      <p className="text-sm text-muted-foreground">
                         {contenido.hero_completo_descripcion}
                       </p>
                       {sorteo.fecha_sorteo_realizado && (
-                        <p className="text-xs text-neutral-400 mt-1">
-                          Prendas completadas el{" "}
+                        <p className="text-xs text-muted-foreground/70 mt-1">
+                          Chances completadas el{" "}
                           {new Date(
                             sorteo.fecha_sorteo_realizado,
                           ).toLocaleDateString("es-AR")}
@@ -474,28 +473,28 @@ export default function LandingPage() {
                   )}
 
                   {sorteo?.estado === "sorteado" && (
-                    <div className="bg-white border-2 border-[#171717] border-l-[6px] border-l-[#72BF44] hard-shadow-sm text-[#171717] px-5 py-4">
-                      <h3 className="text-base font-display font-bold uppercase tracking-tight mb-2 flex items-center gap-2">
-                        <Trophy className="w-4 h-4 text-[#72BF44]" />
+                    <div className="card-clean border-l-[3px] border-l-primary hard-shadow-sm text-foreground px-5 py-4">
+                      <h3 className="text-base font-display italic font-semibold tracking-tight mb-2 flex items-center gap-2">
+                        <Trophy className="w-4 h-4 text-primary" />
                         {contenido.hero_sorteado_titulo}
                       </h3>
                       {sorteo.numero_ganador && (
                         <div className="space-y-1.5">
                           {sorteo.ganador_nombre && (
-                            <p className="text-sm text-neutral-700">
+                            <p className="text-sm text-muted-foreground">
                               Ganador:{" "}
-                              <span className="font-bold text-[#171717]">
+                              <span className="font-bold text-foreground">
                                 {sorteo.ganador_nombre}
                               </span>
                             </p>
                           )}
-                          <p className="text-sm text-neutral-700">
+                          <p className="text-sm text-muted-foreground">
                             Número Ganador:{" "}
-                            <span className="font-mono font-bold text-[#171717] text-lg bg-[#72BF44] px-2 py-0.5 border border-[#171717]">
+                            <span className="font-mono font-bold text-white text-lg bg-neon-gradient rounded-md px-2 py-0.5">
                               {sorteo.numero_ganador}
                             </span>
                           </p>
-                          <p className="text-xs text-neutral-500">
+                          <p className="text-xs text-muted-foreground">
                             Según la Quiniela de Buenos Aires del{" "}
                             {sorteo.updated_at &&
                               new Date(sorteo.updated_at).toLocaleDateString(
@@ -510,11 +509,11 @@ export default function LandingPage() {
                   {(sorteo?.estado === "cerrado" ||
                     (sorteo?.estado &&
                       !sorteo.estado.match(/completo|sorteado/))) && (
-                    <div className="bg-white border-2 border-[#171717] border-l-[6px] border-l-[#72BF44] hard-shadow-sm text-[#171717] px-5 py-4">
-                      <h3 className="text-base font-display font-bold uppercase tracking-tight mb-1">
+                    <div className="card-clean border-l-[3px] border-l-primary hard-shadow-sm text-foreground px-5 py-4">
+                      <h3 className="text-base font-display italic font-semibold tracking-tight mb-1">
                         {contenido.hero_cerrado_titulo}
                       </h3>
-                      <p className="text-sm text-neutral-600">
+                      <p className="text-sm text-muted-foreground">
                         {contenido.hero_cerrado_descripcion}
                       </p>
                     </div>
@@ -536,30 +535,30 @@ export default function LandingPage() {
                       style={{ transitionDelay: `${(index + 3) * 150}ms` }}
                     >
                       {pack.popular && (
-                        <div className="mb-0 -ml-px">
-                          <span className="inline-block bg-[#72BF44] text-[#171717] border-2 border-[#171717] border-b-0 text-[10px] font-display font-bold uppercase tracking-widest px-3 py-1">
+                        <div className="mb-0 ml-1">
+                          <span className="inline-block bg-neon-gradient text-white rounded-t-lg text-[10px] font-semibold uppercase tracking-widest px-3 py-1">
                             {contenido.packs_popular_label}
                           </span>
                         </div>
                       )}
 
                       <div
-                        className={`p-4 sm:p-5 transition-all duration-150 border-2 border-[#171717] ${
+                        className={`p-4 sm:p-5 transition-all duration-200 card-clean hover:-translate-y-0.5 ${
                           pack.popular
-                            ? "bg-[#72BF44]/15 hard-shadow hover:-translate-x-0.5 hover:-translate-y-0.5"
-                            : "bg-white hard-shadow-sm hover:-translate-x-0.5 hover:-translate-y-0.5"
+                            ? "ring-1 ring-primary/50 hard-shadow"
+                            : "hard-shadow-sm"
                         }`}
                       >
                         <div className="flex items-center justify-between gap-4">
                           <div className="flex-1 min-w-0">
-                            <div className="text-xl sm:text-2xl font-display font-bold uppercase tracking-tight text-[#171717]">
+                            <div className="text-xl sm:text-2xl font-display font-semibold tracking-tight text-foreground">
                               {pack.chances} Chances
                             </div>
                             <div
                               className={`text-xs font-medium mt-1 line-clamp-2 ${
                                 pack.descripcion
-                                  ? "text-neutral-700"
-                                  : "text-neutral-400"
+                                  ? "text-muted-foreground"
+                                  : "text-muted-foreground/60"
                               }`}
                             >
                               {pack.descripcion ||
@@ -568,7 +567,7 @@ export default function LandingPage() {
                           </div>
 
                           <div className="text-right flex-shrink-0">
-                            <div className="text-xl sm:text-2xl font-display font-bold text-[#171717] tabular-nums">
+                            <div className="text-xl sm:text-2xl font-display font-semibold text-foreground tabular-nums">
                               ${pack.precio.toLocaleString()}
                             </div>
                             <Button
@@ -588,7 +587,7 @@ export default function LandingPage() {
               )}
 
               {!sorteoCompleto && PACKS.length > 1 && (
-                <p className="order-5 lg:order-5 text-xs text-neutral-500 text-center tracking-wide">
+                <p className="order-5 lg:order-5 text-xs text-muted-foreground text-center tracking-wide">
                   {contenido.packs_nota}
                 </p>
               )}
@@ -597,13 +596,16 @@ export default function LandingPage() {
         </div>
       </section>
 
+      {/* Qué incluye el salón */}
+      <SalonIncluye />
+
       <div className="flex flex-col">
         {/* Sección de Premios — temporalmente oculta */}
         {false && (
           <section className="order-2 lg:order-1 py-16 border-t border-gray-900">
             <div className="container mx-auto px-4">
               <div className="text-center mb-12">
-                <p className="text-xs font-semibold uppercase tracking-widest text-[#72BF44] mb-3">
+                <p className="text-xs font-semibold uppercase tracking-widest text-primary mb-3">
                   {contenido.premios_kicker}
                 </p>
                 <h2 className="text-5xl lg:text-7xl font-display tracking-wider text-white">
@@ -618,7 +620,7 @@ export default function LandingPage() {
                     {contenido.premios_primer_label}
                   </p>
                   <p className="text-2xl lg:text-3xl font-display tracking-wide uppercase text-white">
-                    {sorteo.titulo_remera || "Remera Exclusiva"}
+                    {sorteo.titulo_remera || "Tu evento soñado"}
                   </p>
                 </div>
 
@@ -669,20 +671,20 @@ export default function LandingPage() {
         )}
 
         {/* Sección FAQ */}
-        <section className="order-3 lg:order-2 py-20 border-t-2 border-[#171717]">
+        <section className="order-3 lg:order-2 py-20 border-t border-border">
           <div className="container mx-auto px-4 max-w-xl">
             <span className="kicker mb-4">Info</span>
-            <h2 className="text-4xl lg:text-5xl font-display font-bold tracking-tight uppercase text-[#171717] mb-10">
+            <h2 className="text-4xl lg:text-5xl font-display italic font-semibold tracking-tight text-foreground mb-10">
               {contenido.faq_titulo}
             </h2>
 
             <div className="space-y-6">
-              <div className="bg-white border-2 border-[#171717] hard-shadow-sm p-5">
-                <p className="text-xs font-display font-semibold uppercase tracking-[0.18em] text-neutral-500 mb-2">
+              <div className="card-clean hard-shadow-sm p-5">
+                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-muted-foreground mb-2">
                   {contenido.faq_pregunta_fecha}
                 </p>
-                <div className="border-l-[6px] border-[#72BF44] pl-4">
-                  <span className="text-[#171717] text-lg font-semibold">
+                <div className="border-l-[3px] border-primary pl-4">
+                  <span className="text-foreground text-lg font-semibold">
                     {sorteo?.fecha_sorteo
                       ? new Date(
                           sorteo.fecha_sorteo + "T12:00:00",
@@ -696,8 +698,8 @@ export default function LandingPage() {
                 </div>
               </div>
 
-              <div className="bg-white border-2 border-[#171717] hard-shadow-sm p-5">
-                <p className="text-xs font-display font-semibold uppercase tracking-[0.18em] text-neutral-500 mb-2">
+              <div className="card-clean hard-shadow-sm p-5">
+                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-muted-foreground mb-2">
                   {contenido.faq_pregunta_ganador}
                 </p>
                 <Link
@@ -705,8 +707,8 @@ export default function LandingPage() {
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  <div className="border-l-[6px] border-[#72BF44] pl-4 group">
-                    <span className="text-[#171717] text-base font-semibold group-hover:text-[#5da336] transition-colors duration-150 underline decoration-[#72BF44] decoration-2 underline-offset-4">
+                  <div className="border-l-[3px] border-primary pl-4 group">
+                    <span className="text-foreground text-base font-semibold group-hover:text-primary transition-colors duration-200 underline decoration-primary decoration-2 underline-offset-4">
                       {contenido.faq_respuesta_ganador}
                     </span>
                   </div>
@@ -717,16 +719,16 @@ export default function LandingPage() {
         </section>
 
         {/* Sección Consultá tus números */}
-        <section className="order-1 lg:order-3 py-20 border-t-2 border-[#171717] bg-graphite">
+        <section className="order-1 lg:order-3 py-20 border-t border-border bg-graphite">
           <div className="container mx-auto px-4 max-w-xl">
             <div className="mb-8">
               <span className="kicker kicker-on-dark mb-3">
                 {contenido.consulta_kicker}
               </span>
-              <h2 className="text-4xl lg:text-5xl font-display font-bold tracking-tight uppercase text-white mb-3">
+              <h2 className="text-4xl lg:text-5xl font-display italic font-semibold tracking-tight text-white mb-3">
                 {contenido.consulta_titulo}
               </h2>
-              <p className="text-neutral-400 text-sm">
+              <p className="text-white/60 text-sm">
                 {contenido.consulta_descripcion}
               </p>
             </div>
@@ -741,7 +743,7 @@ export default function LandingPage() {
                 onChange={(e) => setConsultaEmail(e.target.value)}
                 placeholder={contenido.consulta_placeholder}
                 disabled={consultaLoading}
-                className="flex-1 bg-white border-2 border-[#171717] text-[#171717] placeholder:text-neutral-400 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-[#72BF44] transition-shadow disabled:opacity-50"
+                className="flex-1 rounded-xl bg-white/5 border border-white/10 text-white placeholder:text-white/40 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-primary transition-shadow disabled:opacity-50"
               />
               <button
                 type="submit"
@@ -753,17 +755,17 @@ export default function LandingPage() {
             </form>
 
             {consultaError && (
-              <div className="bg-white border-2 border-red-600 border-l-[6px] p-4 text-center text-red-700 text-sm mb-4">
+              <div className="rounded-xl bg-destructive/10 border border-destructive/40 border-l-[3px] border-l-destructive p-4 text-center text-destructive text-sm mb-4">
                 {consultaError}
               </div>
             )}
 
             {consultaResultados !== null && consultaResultados.length === 0 && (
-              <div className="bg-white border-2 border-[#171717] hard-shadow-sm p-6 text-center">
-                <p className="text-neutral-700 text-sm font-medium">
+              <div className="card-clean hard-shadow-sm p-6 text-center">
+                <p className="text-foreground text-sm font-medium">
                   {contenido.consulta_vacio}
                 </p>
-                <p className="text-neutral-500 text-xs mt-2">
+                <p className="text-muted-foreground text-xs mt-2">
                   {contenido.consulta_vacio_nota}
                 </p>
               </div>
@@ -772,20 +774,17 @@ export default function LandingPage() {
             {consultaResultados !== null && consultaResultados.length > 0 && (
               <div className="space-y-4">
                 {consultaResultados.map((p) => (
-                  <div
-                    key={p.id}
-                    className="bg-white border-2 border-[#171717] hard-shadow-sm p-5"
-                  >
+                  <div key={p.id} className="card-clean hard-shadow-sm p-5">
                     <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
                       <div>
-                        <p className="text-[#171717] font-display font-bold uppercase tracking-tight">
+                        <p className="text-foreground font-display italic font-semibold tracking-tight">
                           {p.nombre}
                         </p>
-                        <p className="text-neutral-500 text-xs mt-0.5">
+                        <p className="text-muted-foreground text-xs mt-0.5">
                           {p.sorteo_nombre}
                         </p>
                       </div>
-                      <span className="text-xs text-neutral-400 tabular-nums">
+                      <span className="text-xs text-muted-foreground tabular-nums">
                         {new Date(p.created_at).toLocaleDateString("es-AR", {
                           day: "numeric",
                           month: "long",
@@ -793,7 +792,7 @@ export default function LandingPage() {
                         })}
                       </span>
                     </div>
-                    <p className="text-xs font-display font-semibold uppercase tracking-[0.18em] text-neutral-500 mb-3">
+                    <p className="text-xs font-semibold uppercase tracking-[0.18em] text-muted-foreground mb-3">
                       Tus {p.cantidad_chances} números asignados
                     </p>
                     <div className="flex flex-wrap gap-2">
@@ -802,7 +801,7 @@ export default function LandingPage() {
                         .map((numero) => (
                           <span
                             key={numero}
-                            className="bg-[#72BF44] text-[#171717] font-mono font-bold px-3 py-1 text-sm border-2 border-[#171717] tabular-nums"
+                            className="bg-neon-gradient text-white font-mono font-bold px-3 py-1 text-sm rounded-lg tabular-nums"
                           >
                             {numero}
                           </span>
@@ -828,50 +827,50 @@ export default function LandingPage() {
       <RedesSociales contenido={contenido} />
 
       {/* QR */}
-      {/* <div className="bg-dark-gradient flex flex-col items-center gap-4 py-14 border-t-2 border-[#171717]">
-        <div className="bg-white border-2 border-[#171717] hard-shadow p-3">
+      {/* <div className="bg-dark-gradient flex flex-col items-center gap-4 py-14 border-t border-border">
+        <div className="card-clean hard-shadow p-3">
           <img
-            src="/delfos-qr.jpeg"
+            src="/fantastic-qr.jpeg"
             alt="Código QR"
             className="w-32 h-32"
           />
         </div>
-        <p className="text-[#171717] text-xs font-display font-semibold tracking-[0.18em] uppercase">
-          Escaneá y participá gratis
+        <p className="text-foreground text-xs font-semibold tracking-[0.18em] uppercase">
+          Escaneá y participá
         </p>
       </div> */}
 
       {/* Footer */}
-      <footer className="bg-graphite border-t-2 border-[#72BF44] py-12">
+      <footer className="bg-graphite border-t border-white/10 py-12">
         <div className="container mx-auto px-4">
           <div className="flex flex-col md:flex-row justify-between items-center gap-4">
-            <span className="text-lg font-display font-bold uppercase tracking-tight text-white">
+            <span className="text-xl font-display italic font-semibold tracking-tight neon-text">
               {contenido.marca}
             </span>
             <div className="flex space-x-8">
               <Link
                 href={contenido.whatsapp_url}
-                className="text-neutral-400 hover:text-[#72BF44] transition-colors text-sm font-medium"
+                className="text-white/60 hover:text-primary transition-colors text-sm font-medium"
               >
                 Contacto
               </Link>
               <Link
                 href="/terminos"
-                className="text-neutral-400 hover:text-[#72BF44] transition-colors text-sm font-medium"
+                className="text-white/60 hover:text-primary transition-colors text-sm font-medium"
               >
                 Términos
               </Link>
             </div>
           </div>
-          <div className="border-t border-neutral-800 mt-8 pt-6 flex flex-col sm:flex-row justify-between items-center gap-2">
-            <p className="text-neutral-500 text-xs">
+          <div className="border-t border-white/10 mt-8 pt-6 flex flex-col sm:flex-row justify-between items-center gap-2">
+            <p className="text-white/40 text-xs">
               {contenido.footer_copyright}
             </p>
             <Link
               href="https://linktr.ee/deweertstudio"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-neutral-500 hover:text-neutral-300 transition-colors text-xs"
+              className="text-white/40 hover:text-white/70 transition-colors text-xs"
             >
               Desarrollado por De Weert Studio
             </Link>

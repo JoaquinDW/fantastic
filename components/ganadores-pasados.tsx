@@ -30,11 +30,11 @@ function GanadorCard({ ganador, imagenes }: GanadorCardProps) {
   }
 
   return (
-    <Card className="bg-white border-2 border-[#171717] hard-shadow rounded-none overflow-hidden">
+    <Card className="card-clean hard-shadow overflow-hidden">
       <CardContent className="p-0">
         <div className="grid md:grid-cols-2 gap-0">
           {/* Columna de imagen */}
-          <div className="relative bg-neutral-100 aspect-square md:aspect-[4/3] min-h-[400px] md:border-r-2 md:border-[#171717]">
+          <div className="relative bg-white/5 aspect-square md:aspect-[4/3] min-h-[400px] md:border-r md:border-white/10">
             {imagenes.length > 0 ? (
               <>
                 <div className="absolute inset-0 flex items-center justify-center p-8">
@@ -69,10 +69,10 @@ function GanadorCard({ ganador, imagenes }: GanadorCardProps) {
                         <button
                           key={index}
                           onClick={() => setImagenActual(index)}
-                          className={`h-2 border border-[#171717] transition-all ${
+                          className={`h-2 rounded-full transition-all ${
                             index === imagenActual
-                              ? "bg-[#72BF44] w-6"
-                              : "bg-white hover:bg-neutral-300 w-2"
+                              ? "bg-neon-gradient w-6"
+                              : "bg-white/20 hover:bg-white/40 w-2"
                           }`}
                         />
                       ))}
@@ -82,8 +82,8 @@ function GanadorCard({ ganador, imagenes }: GanadorCardProps) {
               </>
             ) : (
               <div className="h-full flex items-center justify-center p-8">
-                <div className="w-24 h-24 bg-[#72BF44]/15 flex items-center justify-center border-2 border-[#171717]">
-                  <Trophy className="h-12 w-12 text-[#72BF44]" />
+                <div className="w-24 h-24 rounded-2xl bg-primary/15 flex items-center justify-center border border-white/10">
+                  <Trophy className="h-12 w-12 text-primary" />
                 </div>
               </div>
             )}
@@ -93,17 +93,17 @@ function GanadorCard({ ganador, imagenes }: GanadorCardProps) {
           <div className="p-8 md:p-10 flex flex-col justify-center space-y-6">
             <Badge
               variant="outline"
-              className="bg-[#72BF44] text-[#171717] border-2 border-[#171717] rounded-none w-fit text-xs font-display font-bold uppercase tracking-wide"
+              className="bg-neon-gradient text-white border-none rounded-full w-fit text-xs font-semibold uppercase tracking-wide"
             >
               <Trophy className="h-3 w-3 mr-1" />
               Ganador
             </Badge>
 
             <div>
-              <h3 className="text-3xl md:text-4xl font-display font-bold uppercase tracking-tight text-[#171717] mb-3">
+              <h3 className="text-3xl md:text-4xl font-display italic font-semibold tracking-tight text-foreground mb-3">
                 {ganador.nombre_ganador}
               </h3>
-              <div className="h-1 w-16 bg-[#72BF44] border border-[#171717]"></div>
+              <div className="h-1 w-16 rounded-full bg-neon-gradient"></div>
             </div>
 
           </div>
@@ -148,16 +148,16 @@ export function GanadoresPasados({
 
   if (loading) {
     return (
-      <section className="py-20 border-t-2 border-[#171717]">
+      <section className="py-20 border-t border-border">
         <div className="container mx-auto px-4">
           <div className="text-center mb-12">
-            <div className="inline-flex items-center justify-center w-14 h-14 bg-[#72BF44]/15 border-2 border-[#171717] mb-4">
-              <Trophy className="h-6 w-6 text-[#72BF44]" />
+            <div className="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-primary/15 border border-white/10 mb-4">
+              <Trophy className="h-6 w-6 text-primary" />
             </div>
-            <h2 className="text-4xl font-display font-bold uppercase tracking-tight text-[#171717] mb-4">
+            <h2 className="text-4xl font-display italic font-semibold tracking-tight text-foreground mb-4">
               {contenido.pasados_titulo}
             </h2>
-            <p className="text-neutral-500 text-sm">Cargando...</p>
+            <p className="text-muted-foreground text-sm">Cargando...</p>
           </div>
         </div>
       </section>
@@ -171,8 +171,8 @@ export function GanadoresPasados({
   return (
     <>
       {/* CTA de contacto */}
-      <div className="py-12 border-t-2 border-[#171717] text-center bg-graphite">
-        <p className="text-neutral-400 text-sm mb-4 tracking-wide">{contenido.pasados_cta_texto}</p>
+      <div className="py-12 border-t border-border text-center bg-graphite">
+        <p className="text-white/60 text-sm mb-4 tracking-wide">{contenido.pasados_cta_texto}</p>
         <a
           href={contenido.whatsapp_url}
           target="_blank"
@@ -185,18 +185,18 @@ export function GanadoresPasados({
 
       <section
         id="ganadores"
-        className="py-20 border-t-2 border-[#171717]"
+        className="py-20 border-t border-border"
       >
         <div className="container mx-auto px-4">
           <div className="text-center mb-12">
             <span className="kicker mx-auto mb-3">{contenido.pasados_kicker}</span>
-            <div className="inline-flex items-center justify-center w-14 h-14 bg-[#72BF44]/15 border-2 border-[#171717] mb-4 mt-3">
-              <Trophy className="h-6 w-6 text-[#72BF44]" />
+            <div className="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-primary/15 border border-white/10 mb-4 mt-3">
+              <Trophy className="h-6 w-6 text-primary" />
             </div>
-            <h2 className="text-4xl lg:text-5xl font-display font-bold uppercase tracking-tight text-[#171717] mb-3">
+            <h2 className="text-4xl lg:text-5xl font-display italic font-semibold tracking-tight text-foreground mb-3">
               {contenido.pasados_titulo}
             </h2>
-            <p className="text-neutral-600 text-sm max-w-md mx-auto">
+            <p className="text-muted-foreground text-sm max-w-md mx-auto">
               {contenido.pasados_descripcion}
             </p>
           </div>

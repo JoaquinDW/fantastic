@@ -28,8 +28,8 @@ export function AdminLogin({ onLogin }: AdminLoginProps) {
 
     // Credenciales hardcodeadas
     if (
-      credentials.username === "delfos" &&
-      credentials.password === "Delfos2025!"
+      credentials.username === "fantastic" &&
+      credentials.password === "fantastic2026!"
     ) {
       localStorage.setItem("admin_authenticated", "true")
       onLogin()

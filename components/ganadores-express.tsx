@@ -38,12 +38,12 @@ export function GanadoresExpress({
   }
 
   return (
-    <section className="py-16 border-t-2 border-[#171717]">
+    <section className="py-16 border-t border-border">
       <div className="container mx-auto px-4">
         <div className="text-center mb-10">
           <span className="kicker mx-auto mb-3">{contenido.express_kicker}</span>
-          <h2 className="text-4xl lg:text-5xl font-display font-bold tracking-tight uppercase text-[#171717] flex items-center justify-center gap-3">
-            <Trophy className="w-7 h-7 text-[#72BF44]" />
+          <h2 className="text-4xl lg:text-5xl font-display italic font-semibold tracking-tight text-foreground flex items-center justify-center gap-3">
+            <Trophy className="w-7 h-7 text-primary" />
             {contenido.express_titulo}
           </h2>
         </div>
@@ -52,29 +52,29 @@ export function GanadoresExpress({
           {ganadores.map((ganador, index) => (
             <div
               key={ganador.id}
-              className="bg-white border-2 border-[#171717] hard-shadow-sm px-4 py-3 md:px-6 md:py-4 flex items-center justify-between gap-3 hover:-translate-x-0.5 hover:-translate-y-0.5 transition-transform duration-150"
+              className="card-clean hard-shadow-sm px-4 py-3 md:px-6 md:py-4 flex items-center justify-between gap-3 hover:-translate-y-0.5 transition-transform duration-200"
               style={{ animationDelay: `${index * 80}ms` }}
             >
               {/* Número */}
-              <div className="bg-[#72BF44] border-2 border-[#171717] px-3 py-2 flex-shrink-0 min-w-[60px] text-center">
-                <p className="text-[#171717] font-mono font-bold text-base md:text-xl tabular-nums">
+              <div className="bg-neon-gradient rounded-lg px-3 py-2 flex-shrink-0 min-w-[60px] text-center">
+                <p className="text-white font-mono font-bold text-base md:text-xl tabular-nums">
                   {ganador.numero_ganador}
                 </p>
               </div>
 
               {/* Premio */}
               <div className="flex-1 text-center">
-                <p className="text-[#171717] font-display font-bold uppercase tracking-tight text-sm md:text-base">
+                <p className="text-foreground font-display italic font-semibold tracking-tight text-sm md:text-base">
                   {ganador.premio_monto}
                 </p>
               </div>
 
               {/* Nombre */}
               <div className="flex items-center gap-2 flex-shrink-0 max-w-[160px]">
-                <p className="text-neutral-600 text-sm font-medium truncate">
+                <p className="text-muted-foreground text-sm font-medium truncate">
                   {ganador.nombre_ganador || "Anónimo"}
                 </p>
-                <Trophy className="w-4 h-4 text-[#72BF44] flex-shrink-0" />
+                <Trophy className="w-4 h-4 text-primary flex-shrink-0" />
               </div>
             </div>
           ))}

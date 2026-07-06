@@ -4,23 +4,23 @@ const resend = new Resend(process.env.RESEND_API_KEY)
 
 // Remitente de marca (configurable vía env).
 const EMAIL_FROM =
-  process.env.EMAIL_FROM || "Delfos Constructora <hola@delfosconstructora.com.ar>"
+  process.env.EMAIL_FROM || "Fantastic Tulum <hola@fantastictulum.com>"
 
 // Dirección a la que el usuario puede responder (mejora la confianza/deliverability).
-const EMAIL_REPLY_TO = process.env.EMAIL_REPLY_TO || "hola@delfosconstructora.com.ar"
+const EMAIL_REPLY_TO = process.env.EMAIL_REPLY_TO || "hola@fantastictulum.com"
 
 /* ------------------------------------------------------------------ */
-/*  Paleta de marca (acorde a la landing: verde + negro + blanco)      */
+/*  Paleta de marca (acorde a la landing: iridiscente violeta/cyan)    */
 /* ------------------------------------------------------------------ */
 const C = {
-  bg: "#0a0a0a",
-  card: "#141414",
-  cardSoft: "#1b1b1b",
-  border: "#262626",
-  red: "#72BF44",
-  redDark: "#5da336",
-  text: "#e5e5e5",
-  textDim: "#9ca3af",
+  bg: "#0b0710",
+  card: "#141019",
+  cardSoft: "#1b1626",
+  border: "#2a2340",
+  red: "#8b5cf6",
+  redDark: "#7c3aed",
+  text: "#e9e5f2",
+  textDim: "#a79fb5",
   white: "#ffffff",
 }
 
@@ -33,7 +33,7 @@ function numerosChips(numeros: number[]): string {
   const chips = ordenados
     .map(
       (n) =>
-        `<span style="display:inline-block;background:linear-gradient(135deg,${C.red},${C.redDark});color:#ffffff;font-weight:800;font-size:18px;font-family:'Courier New',monospace;padding:9px 15px;margin:5px;border-radius:9px;box-shadow:0 2px 8px rgba(255,0,64,0.30);">${n}</span>`,
+        `<span style="display:inline-block;background:linear-gradient(135deg,${C.red},${C.redDark});color:#ffffff;font-weight:800;font-size:18px;font-family:'Courier New',monospace;padding:9px 15px;margin:5px;border-radius:9px;box-shadow:0 2px 8px rgba(139,92,246,0.30);">${n}</span>`,
     )
     .join("")
 
@@ -99,11 +99,11 @@ function baseEmail(opts: {
 
             <!-- Header -->
             <tr>
-              <td style="background:linear-gradient(135deg,#000000 0%,#1a1a1a 100%);padding:34px 30px 28px;text-align:center;border-bottom:2px solid ${C.red};">
-                <div style="display:inline-block;font-size:22px;font-weight:900;letter-spacing:1px;color:${C.white};">
-                  DELFOS <span style="color:${C.red};">CONSTRUCTORA</span>
+              <td style="background:linear-gradient(135deg,#0b0710 0%,#1b1626 100%);padding:34px 30px 28px;text-align:center;border-bottom:2px solid ${C.red};">
+                <div style="display:inline-block;font-size:24px;font-style:italic;font-weight:700;letter-spacing:.5px;font-family:Georgia,'Times New Roman',serif;color:${C.white};">
+                  Fantastic <span style="letter-spacing:4px;font-size:16px;color:${C.red};">TULUM</span>
                 </div>
-                <div style="height:3px;width:54px;margin:14px auto 18px;background:${C.red};border-radius:3px;box-shadow:0 0 14px rgba(255,0,64,0.5);"></div>
+                <div style="height:3px;width:54px;margin:14px auto 18px;background:linear-gradient(120deg,#8b5cf6,#22d3ee,#f472b6);border-radius:3px;box-shadow:0 0 14px rgba(139,92,246,0.5);"></div>
                 ${
                   badge
                     ? `<div style="display:inline-block;background:${
@@ -126,9 +126,9 @@ function baseEmail(opts: {
             <!-- Footer -->
             <tr>
               <td style="padding:24px 30px;border-top:1px solid ${C.border};text-align:center;">
-                <p style="margin:0 0 4px;color:${C.white};font-size:13px;font-weight:700;letter-spacing:.5px;">DELFOS <span style="color:${C.red};">CONSTRUCTORA</span></p>
+                <p style="margin:0 0 4px;color:${C.white};font-size:15px;font-style:italic;font-weight:700;letter-spacing:.5px;font-family:Georgia,'Times New Roman',serif;">Fantastic <span style="letter-spacing:3px;font-size:11px;color:${C.red};">TULUM</span></p>
                 <p style="margin:0;color:${C.textDim};font-size:12px;">¿Tenés alguna duda? Respondé a este email y te ayudamos.</p>
-                <p style="margin:6px 0 0;color:#5f5f5f;font-size:12px;">© ${new Date().getFullYear()} Delfos Constructora. Todos los derechos reservados.</p>
+                <p style="margin:6px 0 0;color:#5f5f5f;font-size:12px;">© ${new Date().getFullYear()} Fantastic Tulum. Todos los derechos reservados.</p>
               </td>
             </tr>
 
@@ -344,7 +344,7 @@ function generarHTMLTransferenciaRechazada(
 
     ${
       data.motivo
-        ? `<div style="background:rgba(255,0,64,0.08);border:1px solid rgba(255,0,64,0.35);border-radius:12px;padding:16px 18px;margin:20px 0;">
+        ? `<div style="background:rgba(139,92,246,0.10);border:1px solid rgba(139,92,246,0.35);border-radius:12px;padding:16px 18px;margin:20px 0;">
             <p style="margin:0 0 6px;color:${C.red};font-weight:800;font-size:13px;letter-spacing:.5px;">📋 MOTIVO</p>
             <p style="margin:0;color:${C.text};">${data.motivo}</p>
           </div>`

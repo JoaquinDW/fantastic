@@ -3,60 +3,68 @@
 @tailwind utilities;
 
 @layer base {
+  /* Tema CLARO por defecto — usado por el backoffice/admin (legibilidad). */
   :root {
-    --background: 80 6% 96%;
-    --foreground: 0 0% 9%;
+    --background: 0 0% 100%;
+    --foreground: 240 10% 8%;
     --card: 0 0% 100%;
-    --card-foreground: 0 0% 9%;
+    --card-foreground: 240 10% 8%;
     --popover: 0 0% 100%;
-    --popover-foreground: 0 0% 9%;
-    --primary: 99 50% 51%;
+    --popover-foreground: 240 10% 8%;
+    --primary: 258 82% 58%;
     --primary-foreground: 0 0% 100%;
-    --secondary: 0 0% 96%;
-    --secondary-foreground: 0 0% 9%;
-    --muted: 0 0% 94%;
-    --muted-foreground: 0 0% 40%;
-    --accent: 99 50% 51%;
-    --accent-foreground: 0 0% 9%;
+    --secondary: 240 5% 96%;
+    --secondary-foreground: 240 10% 12%;
+    --muted: 240 5% 96%;
+    --muted-foreground: 240 4% 42%;
+    --accent: 240 5% 96%;
+    --accent-foreground: 240 10% 12%;
     --destructive: 0 72% 51%;
     --destructive-foreground: 0 0% 100%;
-    --border: 0 0% 89%;
-    --input: 0 0% 89%;
-    --ring: 99 50% 51%;
-    --radius: 0.25rem;
-    --chart-1: 99 50% 51%;
-    --chart-2: 0 0% 25%;
-    --chart-3: 0 0% 45%;
-    --chart-4: 99 40% 40%;
-    --chart-5: 0 0% 65%;
+    --border: 240 6% 90%;
+    --input: 240 6% 90%;
+    --ring: 258 82% 58%;
+    --radius: 0.5rem;
+    --chart-1: 258 82% 58%;
+    --chart-2: 188 86% 43%;
+    --chart-3: 330 71% 55%;
+    --chart-4: 239 74% 60%;
+    --chart-5: 258 65% 70%;
+
+    /* Gradiente firma iridiscente (se hereda a todo el árbol) */
+    --iridescent: linear-gradient(120deg, #8b5cf6 0%, #6366f1 30%, #22d3ee 60%, #f472b6 100%);
   }
 
-  .dark {
-    --background: 0 0% 9%;
-    --foreground: 0 0% 96%;
-    --card: 0 0% 12%;
-    --card-foreground: 0 0% 96%;
-    --popover: 0 0% 12%;
-    --popover-foreground: 0 0% 96%;
-    --primary: 99 50% 51%;
-    --primary-foreground: 0 0% 9%;
-    --secondary: 0 0% 16%;
-    --secondary-foreground: 0 0% 96%;
-    --muted: 0 0% 16%;
-    --muted-foreground: 0 0% 64%;
-    --accent: 99 50% 51%;
-    --accent-foreground: 0 0% 9%;
-    --destructive: 0 62% 40%;
-    --destructive-foreground: 0 0% 96%;
-    --border: 0 0% 20%;
-    --input: 0 0% 20%;
-    --ring: 99 50% 51%;
-    --radius: 0.25rem;
-    --chart-1: 99 50% 51%;
-    --chart-2: 0 0% 75%;
-    --chart-3: 0 0% 55%;
-    --chart-4: 99 40% 60%;
-    --chart-5: 0 0% 35%;
+  /* Tema OSCURO iridiscente — identidad Fantastic Tulum.
+     Aplica a `.dark` y a todo el sitio público (cuyos roots usan
+     `.bg-dark-gradient`), sin afectar el backoffice. */
+  .dark,
+  .bg-dark-gradient {
+    --background: 265 35% 5%;
+    --foreground: 265 20% 96%;
+    --card: 265 25% 9%;
+    --card-foreground: 265 20% 96%;
+    --popover: 265 25% 9%;
+    --popover-foreground: 265 20% 96%;
+    --primary: 258 90% 66%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 239 84% 67%;
+    --secondary-foreground: 0 0% 100%;
+    --muted: 265 25% 12%;
+    --muted-foreground: 265 12% 67%;
+    --accent: 188 86% 53%;
+    --accent-foreground: 265 40% 8%;
+    --destructive: 350 89% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 265 20% 20%;
+    --input: 265 20% 18%;
+    --ring: 258 90% 66%;
+    --radius: 1rem;
+    --chart-1: 258 90% 66%;
+    --chart-2: 188 86% 53%;
+    --chart-3: 330 81% 70%;
+    --chart-4: 239 84% 67%;
+    --chart-5: 258 75% 84%;
   }
 }
 
@@ -71,8 +79,8 @@
 }
 
 /* ================================================================== */
-/*  DELFOS — Identidad industrial / arquitectónica                    */
-/*  Verde #72BF44 · Grafito #171717 · Concreto claro                  */
+/*  FANTASTIC TULUM — Identidad iridiscente / liquid glass            */
+/*  Cromo líquido violeta · cyan · magenta sobre fondo casi negro     */
 /* ================================================================== */
 
 /* Animaciones */
@@ -92,8 +100,8 @@
 }
 
 @keyframes glow {
-  0%, 100% { box-shadow: 0 0 0 rgba(114, 191, 68, 0); }
-  50% { box-shadow: 0 0 0 4px rgba(114, 191, 68, 0.15); }
+  0%, 100% { box-shadow: 0 0 0 rgba(139, 92, 246, 0); }
+  50% { box-shadow: 0 0 24px 2px rgba(139, 92, 246, 0.35); }
 }
 
 @keyframes float {
@@ -107,143 +115,155 @@
   75% { transform: scale(1.04) rotate(-1deg); }
 }
 
-.animate-shimmer { animation: shimmer 2s infinite; }
-.animate-slide { animation: slide 2s infinite linear; }
-.animate-neon-pulse { animation: neon-pulse 3s ease-in-out infinite; }
-.animate-glow { animation: glow 2s ease-in-out infinite; }
-.animate-float { animation: float 3s ease-in-out infinite; }
-.animate-celebrate { animation: celebrate 0.6s ease-in-out; }
-
-/* Color de acento */
-.neon-text {
-  color: #72BF44;
+/* Desplazamiento del gradiente iridiscente (wordmark, CTA) */
+@keyframes iridescent-shift {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
 }
 
-.neon-border {
-  border: 2px solid #171717;
+/* Solo animar cuando el usuario no pidió reducir movimiento */
+@media (prefers-reduced-motion: no-preference) {
+  .animate-shimmer { animation: shimmer 2s infinite; }
+  .animate-slide { animation: slide 2s infinite linear; }
+  .animate-neon-pulse { animation: neon-pulse 3s ease-in-out infinite; }
+  .animate-glow { animation: glow 2.4s ease-in-out infinite; }
+  .animate-float { animation: float 3s ease-in-out infinite; }
+  .animate-celebrate { animation: celebrate 0.6s ease-in-out; }
 }
 
-.neon-glow {
-  box-shadow: 6px 6px 0 0 #171717;
-}
-
+/* Texto con gradiente iridiscente */
+.neon-text,
 .glow-red {
-  color: #72BF44;
+  background: var(--iridescent);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Borde de vidrio */
+.neon-border {
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+/* Glow suave violeta */
+.neon-glow {
+  box-shadow: 0 8px 40px rgba(139, 92, 246, 0.35);
 }
 
 /* ------------------------------------------------------------------ */
 /*  Fondos                                                             */
 /* ------------------------------------------------------------------ */
 
-/* Fondo concreto claro con retícula tipo plano de obra (blueprint)   */
+/* Aura oscura iridiscente (blobs difusos violeta / cyan / magenta)   */
 .bg-dark-gradient {
-  background-color: #f4f5f2;
+  background-color: #0b0710;
   background-image:
-    linear-gradient(rgba(23, 23, 23, 0.045) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(23, 23, 23, 0.045) 1px, transparent 1px);
-  background-size: 32px 32px;
+    radial-gradient(40rem 40rem at 12% -10%, rgba(139, 92, 246, 0.22), transparent 60%),
+    radial-gradient(38rem 38rem at 100% 8%, rgba(34, 211, 238, 0.16), transparent 60%),
+    radial-gradient(42rem 42rem at 60% 110%, rgba(244, 114, 182, 0.16), transparent 60%);
 }
 
-/* Banda grafito para contraste */
+/* Banda oscura profunda para contraste */
 .bg-graphite {
-  background-color: #171717;
+  background-color: #0b0710;
   background-image:
-    linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
-  background-size: 32px 32px;
+    radial-gradient(30rem 30rem at 0% 0%, rgba(99, 102, 241, 0.18), transparent 60%),
+    radial-gradient(30rem 30rem at 100% 100%, rgba(244, 114, 182, 0.14), transparent 60%);
 }
 
 .bg-neon-gradient {
-  background: linear-gradient(135deg, #72BF44 0%, #5da336 100%);
+  background: var(--iridescent);
 }
 
 /* ------------------------------------------------------------------ */
-/*  Tarjetas industriales — esquinas vivas + borde marcado            */
+/*  Tarjetas glass — vidrio translúcido, blur, esquinas suaves        */
 /* ------------------------------------------------------------------ */
-.bg-card-dark {
-  background: #ffffff;
-  border: 2px solid #171717;
-}
-
+.bg-card-dark,
 .card-clean {
-  background: #ffffff;
-  border: 2px solid #171717;
-  border-radius: 0.25rem;
+  background: rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  border-radius: 1rem;
 }
 
-/* Sombra dura tipo bloque (estructural) */
+/* Elevaciones suaves (antes sombras duras estructurales) */
 .hard-shadow {
-  box-shadow: 6px 6px 0 0 #171717;
+  box-shadow: 0 18px 50px -12px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.05);
 }
 
 .hard-shadow-sm {
-  box-shadow: 4px 4px 0 0 #171717;
+  box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.05);
 }
 
 .hard-shadow-green {
-  box-shadow: 6px 6px 0 0 #72BF44;
+  box-shadow: 0 12px 40px -8px rgba(139, 92, 246, 0.45);
 }
 
-/* Etiqueta / kicker en mayúsculas con marca verde */
+/* Etiqueta / kicker en mayúsculas con chip iridiscente */
 .kicker {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  font-family: var(--font-display), sans-serif;
+  font-family: var(--font-sans), sans-serif;
   font-weight: 600;
   font-size: 0.7rem;
-  letter-spacing: 0.18em;
+  letter-spacing: 0.24em;
   text-transform: uppercase;
-  color: #171717;
+  color: hsl(var(--muted-foreground));
 }
 .kicker::before {
   content: "";
   width: 1.5rem;
-  height: 0.5rem;
-  background: #72BF44;
+  height: 0.4rem;
+  border-radius: 999px;
+  background: var(--iridescent);
   display: inline-block;
 }
 
-/* Kicker sobre fondo oscuro (grafito) */
+/* Kicker sobre fondo oscuro */
 .kicker.kicker-on-dark {
-  color: #ffffff;
+  color: rgba(255, 255, 255, 0.75);
 }
 
 /* ------------------------------------------------------------------ */
-/*  Botón industrial — sólido verde, borde negro, sombra dura         */
+/*  Botón principal — relleno iridiscente, redondeado, glow suave     */
 /* ------------------------------------------------------------------ */
 .btn-neon {
-  background: #72BF44;
-  color: #171717;
-  font-family: var(--font-display), sans-serif;
+  background: var(--iridescent);
+  background-size: 200% auto;
+  color: #ffffff;
+  font-family: var(--font-sans), sans-serif;
   font-weight: 700;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  border: 2px solid #171717;
-  border-radius: 0.25rem;
-  box-shadow: 4px 4px 0 0 #171717;
-  transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.12s ease;
+  letter-spacing: 0.02em;
+  border: none;
+  border-radius: 1rem;
+  box-shadow: 0 8px 30px -6px rgba(139, 92, 246, 0.5);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background-position 0.4s ease;
 }
 
 .btn-neon:hover {
-  background: #7fd14c;
-  transform: translate(-2px, -2px);
-  box-shadow: 6px 6px 0 0 #171717;
+  background-position: right center;
+  transform: translateY(-2px);
+  box-shadow: 0 14px 44px -6px rgba(139, 92, 246, 0.65);
 }
 
 .btn-neon:active {
-  transform: translate(2px, 2px);
-  box-shadow: 0 0 0 0 #171717;
+  transform: translateY(0);
+  box-shadow: 0 6px 20px -6px rgba(139, 92, 246, 0.5);
 }
 
 .toast-success {
-  background: #72BF44;
-  color: #171717;
-  border: 2px solid #171717;
-  font-weight: bold;
+  background: rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(16px);
+  color: hsl(var(--foreground));
+  border: 1px solid rgba(34, 211, 238, 0.5);
+  font-weight: 600;
 }
 
 /* Display tipográfico */
 .font-display {
-  font-family: var(--font-display), sans-serif;
+  font-family: var(--font-display), serif;
 }

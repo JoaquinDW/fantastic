@@ -14,7 +14,7 @@ export default function PagoPendientePage() {
           <CardTitle className="text-yellow-600">Pago pendiente</CardTitle>
         </CardHeader>
         <CardContent className="text-center space-y-4">
-          <p className="text-gray-600">
+          <p className="text-muted-foreground">
             Tu pago está siendo procesado. Esto puede tomar unos minutos.
           </p>
 

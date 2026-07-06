@@ -118,15 +118,15 @@ export type ClaveTextoContenido = {
 }[keyof ContenidoSitio]
 
 export const CONTENIDO_DEFAULTS: ContenidoSitio = {
-  marca: "Delfos Constructora",
+  marca: "Fantastic Tulum",
   whatsapp_url: "https://wa.me/5493795152063",
 
   hero_badge: "Premio Exclusivo",
-  hero_titulo: "¡Participá por {premio}!",
-  hero_subtitulo: "Compra que se van volando!",
+  hero_titulo: "¡Participá y ganá {premio}!",
+  hero_subtitulo: "Salón, piscina, candy bar, decoración y más: tu evento soñado, todo incluido.",
   hero_chances_label: "Chances vendidas",
   hero_completado_label: "completado",
-  hero_completo_titulo: "¡Todas las prendas vendidas!",
+  hero_completo_titulo: "¡Todas las chances vendidas!",
   hero_completo_descripcion:
     "El sorteo se realizará mañana a las 14:00 hs según el primer número de la Quiniela de Buenos Aires",
   hero_sorteado_titulo: "Resultados",
@@ -186,34 +186,34 @@ export const CONTENIDO_DEFAULTS: ContenidoSitio = {
     "Estamos preparando el próximo sorteo. ¡Volvé pronto!",
   proximamente_boton: "Avisame cuando arranque",
 
-  footer_copyright: "© 2025 Delfos Constructora. Todos los derechos reservados.",
+  footer_copyright: "© 2026 Fantastic Tulum. Todos los derechos reservados.",
 
   terminos_titulo: "Términos y Condiciones de Uso",
   terminos: [
     {
       titulo: "1. Objeto del Sitio",
       contenido:
-        "El presente sitio web tiene por finalidad la comercialización de productos digitales consistentes en diseños exclusivos de remeras en formato descargable.",
+        "El presente sitio web tiene por finalidad la comercialización de chances para participar del sorteo del uso del salón de eventos Fantastic Tulum y los servicios incluidos (salón, piscina, candy bar, decoración y demás prestaciones anunciadas).",
     },
     {
-      titulo: "2. Productos Digitales",
+      titulo: "2. El Premio",
       contenido:
-        "Cada compra corresponde al acceso a un archivo digital, sin entrega física. El comprador recibe una licencia de uso personal y no transferible del diseño adquirido.",
+        "El premio consiste en el derecho a utilizar el salón de eventos y los servicios detallados en cada sorteo, en la fecha y bajo las condiciones acordadas con Fantastic Tulum. El premio no es canjeable por dinero en efectivo.",
     },
     {
       titulo: "3. Propiedad Intelectual",
       contenido:
-        "Todos los diseños ofrecidos en este sitio son propiedad de Delfos Constructora y están protegidos por las leyes de propiedad intelectual.",
+        "La marca, el nombre, el logo y los contenidos de este sitio son propiedad de Fantastic Tulum y están protegidos por las leyes de propiedad intelectual.",
     },
     {
       titulo: "4. Medios de Pago",
       contenido:
-        "El pago de los productos digitales se realizará mediante las plataformas habilitadas en el sitio web.",
+        "El pago de las chances se realizará mediante las plataformas y medios habilitados en el sitio web.",
     },
     {
       titulo: "5. Modificaciones",
       contenido:
-        "Delfos Constructora se reserva el derecho de modificar los presentes términos y condiciones en cualquier momento.",
+        "Fantastic Tulum se reserva el derecho de modificar los presentes términos y condiciones en cualquier momento.",
     },
     {
       titulo: "6. Ley de Lealtad Comercial",
@@ -221,9 +221,9 @@ export const CONTENIDO_DEFAULTS: ContenidoSitio = {
         "Sujeto sin obligación de compra ley de lealtad comercial 22802 república argentina.",
     },
     {
-      titulo: "7. Premio Gratuito",
+      titulo: "7. Definición del Ganador",
       contenido:
-        "El premio gratis por la compra de la remera digital se realiza por lotería de Buenos Aires cuando se venden todas las remeras digitales disponibles, y se anunciará por la página quién recibe el regalo 🎁🤩",
+        "El ganador se determina por la lotería de Buenos Aires una vez vendidas todas las chances disponibles, y se anunciará por la página quién resulta ganador del premio 🎉",
     },
     {
       titulo: "8. Requisitos para Ganar",

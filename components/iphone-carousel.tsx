@@ -63,13 +63,13 @@ export default function IphoneCarousel() {
       ? slides
       : [
           "/placeholder.jpg",
-          "/white-t-shirt-mockup-t-shirt-with-short-sleeves-ai-generative-free-png.webp",
+          "/placeholder.jpg",
           "/placeholder-user.jpg",
         ]
 
   return (
     <div className="relative w-full max-w-md sm:max-w-lg md:max-w-2xl mx-auto">
-      <div className="overflow-hidden border-2 border-[#171717] hard-shadow bg-white" ref={emblaRef as any}>
+      <div className="overflow-hidden rounded-2xl border border-white/10 hard-shadow bg-white/5" ref={emblaRef as any}>
         <div className="flex">
           {finalSlides.map((src, idx) => (
             <div key={idx} className="min-w-full flex-shrink-0">
@@ -103,14 +103,14 @@ export default function IphoneCarousel() {
       {finalSlides.length > 1 && (
         <>
           <button
-            className="absolute left-3 top-1/2 -translate-y-1/2 bg-white border-2 border-[#171717] hover:bg-[#72BF44] text-[#171717] p-2 transition-colors duration-150 z-10"
+            className="absolute left-3 top-1/2 -translate-y-1/2 rounded-full bg-background/60 backdrop-blur border border-white/15 hover:bg-background/80 text-foreground p-2 transition-colors duration-200 z-10"
             onClick={scrollPrev}
             aria-label="Anterior"
           >
             <ChevronLeft className="w-6 h-6" />
           </button>
           <button
-            className="absolute right-3 top-1/2 -translate-y-1/2 bg-white border-2 border-[#171717] hover:bg-[#72BF44] text-[#171717] p-2 transition-colors duration-150 z-10"
+            className="absolute right-3 top-1/2 -translate-y-1/2 rounded-full bg-background/60 backdrop-blur border border-white/15 hover:bg-background/80 text-foreground p-2 transition-colors duration-200 z-10"
             onClick={scrollNext}
             aria-label="Siguiente"
           >
@@ -122,10 +122,10 @@ export default function IphoneCarousel() {
             {finalSlides.map((_, idx) => (
               <button
                 key={idx}
-                className={`h-3 border-2 border-[#171717] transition-all duration-200 ${
+                className={`h-2.5 rounded-full transition-all duration-200 ${
                   idx === currentIndex
-                    ? "bg-[#72BF44] w-7"
-                    : "bg-white hover:bg-neutral-200 w-3"
+                    ? "bg-neon-gradient w-7"
+                    : "bg-white/20 hover:bg-white/40 w-2.5"
                 }`}
                 onClick={() => emblaApi?.scrollTo(idx)}
                 aria-label={`Ir a imagen ${idx + 1}`}

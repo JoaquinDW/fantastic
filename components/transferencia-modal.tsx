@@ -146,65 +146,65 @@ export function TransferenciaModal({
 
   return (
     <Dialog open={isOpen} onOpenChange={handleClose}>
-      <DialogContent className="sm:max-w-md bg-white text-[#171717] border-2 border-[#171717] rounded-none px-1 py-10 lg:py-2 overflow-hidden max-h-[95vh] overflow-y-auto">
+      <DialogContent className="dark sm:max-w-md bg-card text-foreground border border-white/10 rounded-2xl px-1 py-10 lg:py-2 overflow-hidden max-h-[95vh] overflow-y-auto">
         {/* Header */}
-        <div className="bg-graphite pt-8 pb-5 px-6 text-center -mx-1 -mt-10 lg:-mt-2 mb-4 border-b-2 border-[#72BF44]">
-          <h2 className="text-2xl font-display font-bold uppercase tracking-tight text-white">
+        <div className="bg-graphite pt-8 pb-5 px-6 text-center -mx-1 -mt-10 lg:-mt-2 mb-4 border-b border-white/10">
+          <h2 className="text-2xl font-display italic font-semibold tracking-tight text-white">
             Completá tu compra
           </h2>
-          <p className="text-neutral-400 text-sm mt-1">
+          <p className="text-white/60 text-sm mt-1">
             Transferí y cargá el comprobante
           </p>
         </div>
 
         {/* Monto destacado */}
-        <div className="mx-6 mb-4 bg-[#72BF44]/15 border-2 border-[#171717] hard-shadow-sm p-4 text-center">
-          <p className="text-xs font-display font-semibold uppercase tracking-[0.18em] text-neutral-600 mb-1">Total a transferir</p>
-          <p className="text-3xl font-display font-bold text-[#171717] tabular-nums">
+        <div className="mx-6 mb-4 rounded-xl bg-primary/10 border border-primary/30 p-4 text-center">
+          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-muted-foreground mb-1">Total a transferir</p>
+          <p className="text-3xl font-display font-semibold text-foreground tabular-nums">
             ${pack.precio.toLocaleString()}
           </p>
-          <p className="text-xs text-neutral-500 mt-1">
+          <p className="text-xs text-muted-foreground mt-1">
             {pack.chances} {pack.chances === 1 ? "chance" : "chances"}
           </p>
         </div>
 
         {/* Alias */}
-        <div className="mx-6 mb-5 bg-neutral-50 border-2 border-[#171717] p-4">
-          <p className="text-xs text-neutral-600 uppercase tracking-[0.18em] mb-2 font-display font-semibold">
+        <div className="mx-6 mb-5 rounded-xl bg-white/5 border border-white/10 p-4">
+          <p className="text-xs text-muted-foreground uppercase tracking-[0.18em] mb-2 font-semibold">
             Alias
           </p>
           <div className="flex items-center gap-2">
-            <div className="flex-1 bg-white border-2 border-[#171717] px-4 py-3">
-              <span className="font-mono text-base text-[#171717] font-bold tracking-wide">
+            <div className="flex-1 rounded-lg bg-white/5 border border-white/10 px-4 py-3">
+              <span className="font-mono text-base text-foreground font-bold tracking-wide">
                 {alias}
               </span>
             </div>
             <button
               type="button"
               onClick={copiarAlias}
-              className="flex items-center justify-center w-11 h-11 bg-[#72BF44] border-2 border-[#171717] hover:bg-[#7fd14c] transition-colors flex-shrink-0"
+              className="flex items-center justify-center w-11 h-11 rounded-lg bg-neon-gradient hover:opacity-90 transition-opacity flex-shrink-0"
               aria-label="Copiar alias"
             >
               {aliasCopiado ? (
-                <Check className="w-5 h-5 text-[#171717]" />
+                <Check className="w-5 h-5 text-white" />
               ) : (
-                <Copy className="w-5 h-5 text-[#171717]" />
+                <Copy className="w-5 h-5 text-white" />
               )}
             </button>
           </div>
-          <p className="text-xs text-neutral-500 mt-2">Titular: {titular}</p>
+          <p className="text-xs text-muted-foreground mt-2">Titular: {titular}</p>
         </div>
 
         {/* Formulario */}
         <form onSubmit={handleSubmit} className="px-6 pb-6 space-y-3">
-          <p className="text-xs text-neutral-600 uppercase tracking-[0.18em] font-display font-semibold mb-3">
+          <p className="text-xs text-muted-foreground uppercase tracking-[0.18em] font-semibold mb-3">
             Tus datos
           </p>
 
           <div>
             <Label
               htmlFor="nombre"
-              className="text-neutral-600 text-xs mb-1 block"
+              className="text-muted-foreground text-xs mb-1 block"
             >
               Nombre completo *
             </Label>
@@ -214,15 +214,15 @@ export function TransferenciaModal({
               value={formData.nombre}
               onChange={handleInputChange}
               placeholder="Juan Pérez"
-              className="bg-white border-2 border-[#171717] rounded-none text-[#171717] placeholder:text-neutral-400 focus-visible:ring-2 focus-visible:ring-[#72BF44] h-11"
+              className="bg-white/5 border border-white/10 rounded-xl text-foreground placeholder:text-muted-foreground/60 focus-visible:ring-2 focus-visible:ring-primary h-11"
               disabled={loading}
             />
           </div>
 
           <div>
-            <Label htmlFor="email" className="text-neutral-600 text-xs mb-1 block">
+            <Label htmlFor="email" className="text-muted-foreground text-xs mb-1 block">
               Email{" "}
-              <span className="text-neutral-400">(recibís tus números acá)</span>
+              <span className="text-muted-foreground/60">(recibís tus números acá)</span>
             </Label>
             <Input
               id="email"
@@ -231,7 +231,7 @@ export function TransferenciaModal({
               value={formData.email}
               onChange={handleInputChange}
               placeholder="juan@email.com"
-              className="bg-white border-2 border-[#171717] rounded-none text-[#171717] placeholder:text-neutral-400 focus-visible:ring-2 focus-visible:ring-[#72BF44] h-11"
+              className="bg-white/5 border border-white/10 rounded-xl text-foreground placeholder:text-muted-foreground/60 focus-visible:ring-2 focus-visible:ring-primary h-11"
               disabled={loading}
             />
           </div>
@@ -239,7 +239,7 @@ export function TransferenciaModal({
           <div>
             <Label
               htmlFor="contacto"
-              className="text-neutral-600 text-xs mb-1 block"
+              className="text-muted-foreground text-xs mb-1 block"
             >
               WhatsApp o Instagram *
             </Label>
@@ -249,23 +249,23 @@ export function TransferenciaModal({
               value={formData.contacto}
               onChange={handleInputChange}
               placeholder="3794123456 o @usuario"
-              className="bg-white border-2 border-[#171717] rounded-none text-[#171717] placeholder:text-neutral-400 focus-visible:ring-2 focus-visible:ring-[#72BF44] h-11"
+              className="bg-white/5 border border-white/10 rounded-xl text-foreground placeholder:text-muted-foreground/60 focus-visible:ring-2 focus-visible:ring-primary h-11"
               disabled={loading}
             />
           </div>
 
           {/* Comprobante */}
           <div>
-            <Label className="text-neutral-600 text-xs mb-1 block uppercase tracking-[0.18em] font-display font-semibold">
+            <Label className="text-muted-foreground text-xs mb-1 block uppercase tracking-[0.18em] font-semibold">
               Comprobante *
             </Label>
             <div
-              className={`mt-1 border-2 border-dashed p-5 text-center cursor-pointer transition-colors ${
+              className={`mt-1 rounded-xl border border-dashed p-5 text-center cursor-pointer transition-colors ${
                 dragOver
-                  ? "border-[#72BF44] bg-[#72BF44]/10"
+                  ? "border-primary bg-primary/10"
                   : comprobanteFile
-                    ? "border-[#72BF44] bg-[#72BF44]/10"
-                    : "border-neutral-400 hover:border-[#72BF44] bg-neutral-50"
+                    ? "border-primary bg-primary/10"
+                    : "border-white/20 hover:border-primary bg-white/5"
               }`}
               onDrop={handleDrop}
               onDragOver={(e) => {
@@ -290,12 +290,12 @@ export function TransferenciaModal({
               {comprobanteFile ? (
                 <div className="flex items-center justify-between gap-3">
                   <div className="flex items-center gap-2">
-                    <FileImage className="w-6 h-6 text-[#5da336] flex-shrink-0" />
+                    <FileImage className="w-6 h-6 text-primary flex-shrink-0" />
                     <div className="text-left">
-                      <p className="text-sm font-medium text-[#171717] truncate max-w-[180px]">
+                      <p className="text-sm font-medium text-foreground truncate max-w-[180px]">
                         {comprobanteFile.name}
                       </p>
-                      <p className="text-xs text-neutral-500">
+                      <p className="text-xs text-muted-foreground">
                         {(comprobanteFile.size / 1024 / 1024).toFixed(2)} MB
                       </p>
                     </div>
@@ -306,20 +306,20 @@ export function TransferenciaModal({
                       e.stopPropagation()
                       setComprobanteFile(null)
                     }}
-                    className="w-7 h-7 bg-white border-2 border-[#171717] hover:bg-neutral-100 flex items-center justify-center flex-shrink-0"
+                    className="w-7 h-7 rounded-lg bg-white/5 border border-white/10 hover:bg-white/10 flex items-center justify-center flex-shrink-0"
                     disabled={loading}
                     aria-label="Quitar comprobante"
                   >
-                    <X className="w-4 h-4 text-[#171717]" />
+                    <X className="w-4 h-4 text-foreground" />
                   </button>
                 </div>
               ) : (
                 <div className="space-y-1">
-                  <Upload className="w-7 h-7 text-neutral-500 mx-auto" />
-                  <p className="text-sm text-[#171717] font-medium">
+                  <Upload className="w-7 h-7 text-muted-foreground mx-auto" />
+                  <p className="text-sm text-foreground font-medium">
                     Tocá para subir el comprobante
                   </p>
-                  <p className="text-xs text-neutral-500">
+                  <p className="text-xs text-muted-foreground">
                     JPG, PNG, WEBP o PDF · máx. 5MB
                   </p>
                 </div>
@@ -334,7 +334,7 @@ export function TransferenciaModal({
               variant="ghost"
               onClick={handleClose}
               disabled={loading}
-              className="flex-1 text-[#171717] hover:bg-neutral-100 border-2 border-[#171717] rounded-none font-display font-semibold uppercase tracking-wide"
+              className="flex-1 text-foreground hover:bg-white/10 border border-white/10 rounded-xl font-semibold uppercase tracking-wide"
             >
               Cancelar
             </Button>

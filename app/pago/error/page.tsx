@@ -20,10 +20,10 @@ export default function PagoErrorPage() {
           <CardTitle className="text-red-600">Pago no completado</CardTitle>
         </CardHeader>
         <CardContent className="text-center space-y-4">
-          <p className="text-gray-600">
+          <p className="text-muted-foreground">
             Tu pago no pudo ser procesado. Esto puede deberse a:
           </p>
-          <ul className="text-sm text-gray-500 text-left space-y-1">
+          <ul className="text-sm text-muted-foreground text-left space-y-1">
             <li>• Fondos insuficientes</li>
             <li>• Problema con la tarjeta</li>
             <li>• Pago cancelado por el usuario</li>
